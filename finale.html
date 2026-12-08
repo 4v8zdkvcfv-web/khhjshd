@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The final statement</title>
+<style>
+:root{--bg:#14262b;--shell:#e9d4cb;--ink:#241c20;--red:#d6453d;--mint:#9fd8c3;--paper:#fbf7f1;--text:#f3e9e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+main{max-width:430px;margin:0 auto;padding:40px 20px 70px}
+h1{font-size:1.8rem;line-height:1.15;margin:0 0 6px;text-align:center}
+.lead{text-align:center;opacity:.85;margin:0 0 22px}
+.statement{background:var(--paper);color:var(--ink);padding:16px 16px 18px;border-radius:3px;border-bottom:3px dashed #b9a99f;font:.9rem/1.6 "Courier New",monospace}
+.statement a{display:flex;justify-content:space-between;gap:10px;color:var(--ink);text-decoration:none;padding:3px 0}
+.statement a:hover,.statement a:focus-visible{background:#f0e6da}
+.statement .h{font-weight:700;margin-bottom:6px}
+.statement .tot{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #8a7a70;margin-top:8px;padding-top:8px;font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h2{font-size:1.2rem;margin:46px 0 14px;text-align:center}
+.letter{background:var(--paper);color:var(--ink);padding:24px 22px;border-radius:4px;font:1.05rem/1.75 Georgia,"Times New Roman",serif;white-space:pre-wrap;box-shadow:0 10px 30px #0006}
+.sign{text-align:center;margin-top:28px}
+.sig{font:2.2rem/1.2 "Snell Roundhand","Segoe Script","Brush Script MT",cursive;color:#f3e9e1}
+.seal{display:grid;place-items:center;width:104px;height:104px;margin:16px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef6a60,var(--red) 55%,#8f1f1a);box-shadow:0 6px 18px #0008,inset 0 0 0 6px #b22f28,inset 0 0 0 8px #ffffff40;color:#ffe9e4;font:700 1.1rem Georgia,serif;opacity:0;transform:scale(2.2) rotate(-18deg)}
+.seal.go{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{60%{opacity:1;transform:scale(.92) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(-8deg)}}
+.strip{background:#0d1a1e;border:1px solid #ffffff22;border-radius:6px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.strip figure{margin:0;text-align:center}
+.strip img{width:100%;max-width:260px;height:auto;display:block;border:6px solid #f3e9e1;border-radius:2px}
+.strip figcaption{font-size:.85rem;opacity:.85;margin-top:6px}
+.next{text-align:center;margin-top:40px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--mint);color:#10302a;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.seal.go{animation:none;opacity:1;transform:rotate(-8deg)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>The final statement</h1>
+  <p class="lead">Everything in one place. Tap a line to go back to it.</p>
+
+  <div class="statement" id="stmt"></div>
+
+  <h2>A letter</h2>
+<div class="letter">Mallama, I decided to do this, because it might be the last thing we ever have in common. I like to keep my promises, and I promised to apologize, I’ve learnt GitHub in 30 minutes because this is the best way I wanna apologize, for everything.
+
+You’ve asked for space, tho it disturbs me to give it, I’ve chosen to honor your request. But that unfortunately won’t stop me from doing what I ought to do.
+Yes I’m aware I pushed you to make the decision you made. Though I was expecting sum different, I can’t fault you for doing that, I never did.
+I understand the principle of cause and effect, we can always argue one cause is an effect of another cause, or try to argue down the rabbit hole, but that’s immaterial now. What has happened, unfortunately has happened.
+
+I fully understand my role in all of this, and I believe I could’ve done certain things very differently. Could’ve spoken nicer, less disrespectfully, more empathetically. I know better now. I think better now.
+
+This isn’t some ploy to try to win you back or anything, it’s just to admit my own wrongdoings and do the needful.
+You still have your space and time. Take it, take as long as you want. 
+It’s your decision. Changes are bound to happen, whether we like it or not.
+It’s just our volition to try to make these changes positive and if we can’t, turn the negative ones to our own advantage.
+I said by Friday I’d assume otherwise, and yes I do. So this is prolly the last time I’d reach out, unless you do ofc. And if that’s it, I wish you the best. Cause I know that’s what you’ll prolly wish me too. And I hope you find what you’re looking for. Thank you.</div>
+
+  <div class="sign">
+    <div class="sig" id="sig"></div>
+    <div class="seal" id="seal">Sorry</div>
+  </div>
+
+  <h2>One favourite from each chapter</h2>
+  <div class="strip" id="strip"></div>
+
+  <div class="next"><a class="btn" href="thanks.html">One last page</a></div>
+</main>
+
+<script>
+/* ===== EDIT HERE ===== */
+var SIGNATURE="Mallam";
+var CHAPTERS=[
+  {name:"Year one", href:"year1.html", items:[
+    ["I found us","m1"],["The song you sent","m2"],["My definition of love","m3"],["Still learning","m4"],["My favourite moment of us","m5"]],
+   fav:{photo:"photo5.webp", alt:"A message from Mallama", cap:"Year one: my favourite"}}
+];
+/* ===== end of editable content ===== */
+(function(){
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var h='<div class="h">Final statement for Mallama</div>';
+  CHAPTERS.forEach(function(c){
+    h+='<div class="h" style="margin-top:8px">'+esc(c.name)+'</div>';
+    c.items.forEach(function(it){h+='<a href="'+esc(c.href)+'#'+esc(it[1])+'"><span>'+esc(it[0])+'</span><span>kept</span></a>';});
+  });
+  h+='<div class="tot"><span>Balance</span><span>one sincere apology</span></div>';
+  document.getElementById("stmt").innerHTML=h;
+  document.getElementById("sig").textContent=SIGNATURE;
+  document.getElementById("strip").innerHTML=CHAPTERS.map(function(c){
+    return '<figure><img src="'+esc(c.fav.photo)+'" alt="'+esc(c.fav.alt)+'"><figcaption>'+esc(c.fav.cap)+'</figcaption></figure>';
+  }).join("");
+  var seal=document.getElementById("seal");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seal.classList.add("go");io.disconnect();}});},{threshold:.6});
+    io.observe(seal);
+  } else {seal.classList.add("go");}
+})();
+</script>
+</body>
+</html>

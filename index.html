@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>For Mallama</title>
+<style>
+:root{--bg:#14262b;--shell:#e9d4cb;--ink:#241c20;--red:#d6453d;--mint:#9fd8c3;--paper:#fbf7f1;--text:#f3e9e1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+.screen{display:none;max-width:420px;margin:0 auto;padding:44px 22px 60px;text-align:center}
+.screen.on{display:block}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 10px}
+p{margin:0 0 14px}
+input[type=text]{width:100%;font-size:1.3rem;text-align:center;padding:14px;border-radius:12px;border:2px solid #ffffff44;background:#ffffff14;color:var(--text);letter-spacing:.08em}
+button,.btn{display:inline-block;margin-top:14px;padding:13px 24px;border:0;border-radius:999px;background:var(--mint);color:#10302a;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+button.alt{background:#ffffff1f;color:var(--text)}
+button:disabled{opacity:.4}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#msg,#hint{min-height:1.6em;margin-top:12px}
+#hint{opacity:.85;font-size:.95rem}
+.bar{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:18px 0}
+.bar i{display:block;height:100%;width:0;background:var(--mint)}
+#sorry{font-size:2.4rem;font-weight:700}
+#joke{min-height:3em}
+.opt{display:block;width:100%;margin-top:10px;text-align:left;background:var(--shell);color:var(--ink);font-weight:600}
+.opt.right{background:var(--mint)}
+.opt.meh{background:#c9b4ab}
+#react{min-height:3.2em;margin-top:14px}
+.paper{background:var(--paper);color:var(--ink);text-align:left;border-radius:6px;padding:18px;margin:16px 0}
+.paper h2{margin:0 0 8px;font-size:1.15rem}
+.paper ol{margin:0 0 10px;padding-left:20px}
+.paper li{margin-bottom:8px;font-size:.95rem}
+.sigbox{position:relative;background:#fff;border-bottom:2px solid var(--ink);height:130px;border-radius:4px}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.sigbox span{position:absolute;left:10px;top:8px;font-size:.8rem;color:#8a7a70;pointer-events:none}
+.seal{display:grid;place-items:center;width:120px;height:120px;margin:20px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef6a60,var(--red) 55%,#8f1f1a);box-shadow:0 6px 18px #0008,inset 0 0 0 6px #b22f28,inset 0 0 0 8px #ffffff40;color:#ffe9e4;font:700 1.2rem Georgia,serif;opacity:0;transform:scale(2.2) rotate(-18deg)}
+.seal.go{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{60%{opacity:1;transform:scale(.92) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.seal.go{animation:none;opacity:1;transform:rotate(-8deg)}}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="gate">
+  <h1>This one's just for you, Mallama</h1>
+  <p>Enter the date only you would know.</p>
+  <input type="text" id="code" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YY" aria-label="Passcode date">
+  <div><button id="open">Open</button></div>
+  <div id="msg" role="status"></div>
+  <div id="hint"></div>
+</section>
+
+<section class="screen" id="load">
+  <h1>Loading...</h1>
+  <div class="bar"><i id="fill"></i></div>
+  <p id="joke">Warming up.</p>
+  <p>I'm sorry count</p>
+  <div id="sorry">0</div>
+</section>
+
+<section class="screen" id="quiz">
+  <h1 id="qn"></h1>
+  <p id="qt"></p>
+  <div id="opts"></div>
+  <div id="react" role="status"></div>
+  <button id="next" style="display:none">Next</button>
+</section>
+
+<section class="screen" id="terms">
+  <h1>Terms and Conditions</h1>
+  <p>It's short, I promise.</p>
+  <div class="paper">
+    <h2>The small print</h2>
+    <ol>
+      <li>I will not turn a small thing into a big thing.</li>
+      <li>I will speak to you with respect, even when I'm annoyed.</li>
+      <li>I will think about how you feel, not just how I feel.</li>
+      <li>I will never push you into something you don't want to do.</li>
+      <li>You can take all the time you need.</li>
+    </ol>
+    <p style="font-size:.85rem;margin:0">By signing below, Mallama agrees to keep reading. That's all. Signing is not forgiveness.</p>
+  </div>
+  <div class="sigbox"><canvas id="pad" aria-label="Signature area"></canvas><span id="ph">Sign here with your finger</span></div>
+  <button class="alt" id="clear">Clear</button>
+  <button id="sign" disabled>Sign and seal</button>
+  <div class="seal" id="seal">Sorry</div>
+  <div id="go" style="display:none"><a class="btn" href="year1.html">Start the tape</a></div>
+</section>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(id){["gate","load","quiz","terms"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);}
+
+  /* ===== EDIT HERE ===== */
+  var PASS=["161025","16102025"]; /* digits only; separators are ignored */
+  var WRONG=["Not quite. Think about it for a second.","Nope. I believe in you though.","Still no. This is not a trap, I promise."];
+  var HINT="Hint: it's a date, day then month then year (DD/MM/YY).";
+  var JOKES=["Getting things ready...","Finding the right words...","Taking my time with this...","Almost there."];
+  var QUIZ=[
+   {q:"What is Mallama's favourite chocolate?",o:["Milk","White","Dark"],a:2,
+    yes:"Dark chocolate. That's right.",no:["Not quite.","Good guess, but not this time."]},
+   {q:"What was the last movie we watched together?",o:["The Notebook","Love Hypothesis","Titanic","Something else"],a:1,
+    yes:"Love Hypothesis. That's the one.",no:["Not quite.","Good guess, but not this time."]},
+   {q:"What am I saved as on your phone?",o:["Mallam","My hot choco","Just my number","A heart emoji"],a:1,
+    yes:"My hot choco. That's me.",no:["Not quite.","Good guess, but not this time."]},
+   {q:"What is this website, really?",o:["A quiz about chocolate","A small gift","An apology"],a:-1,
+    yes:"Any answer works. It's an apology, and I mean it.",no:[]}
+  ];
+  /* ===== end of editable content ===== */
+
+  /* gate */
+  var misses=0;
+  function tryCode(){
+    var d=$("code").value.replace(/\D/g,"");
+    if(PASS.indexOf(d)>-1){startLoad();return;}
+    $("msg").textContent=WRONG[misses%WRONG.length];misses++;
+    if(misses>=2)$("hint").textContent=HINT;
+  }
+  $("open").onclick=tryCode;
+  $("code").addEventListener("keydown",function(e){if(e.key==="Enter")tryCode();});
+
+  /* loading */
+  function startLoad(){
+    show("load");
+    var t=0,total=6000,step=100,n=0;
+    var iv=setInterval(function(){
+      t+=step;var p=Math.min(1,t/total);
+      $("fill").style.width=(p*100)+"%";
+      n=Math.round(p*p*1000);$("sorry").textContent=n;
+      $("joke").textContent=JOKES[Math.min(JOKES.length-1,Math.floor(p*JOKES.length))];
+      if(p>=1){clearInterval(iv);setTimeout(startQuiz,700);}
+    },step);
+  }
+
+  /* quiz */
+  var qi=0,right=0;
+  function startQuiz(){qi=0;right=0;show("quiz");render();}
+  function render(){
+    var q=QUIZ[qi];
+    $("qn").textContent="Question "+(qi+1)+" of "+QUIZ.length;
+    $("qt").textContent=q.q;$("react").textContent="";$("next").style.display="none";
+    $("opts").innerHTML="";
+    q.o.forEach(function(txt,i){
+      var b=document.createElement("button");b.className="opt";b.textContent=txt;
+      b.onclick=function(){answer(i);};$("opts").appendChild(b);
+    });
+  }
+  function answer(i){
+    var q=QUIZ[qi],ok=(q.a===-1||i===q.a),btns=$("opts").children;
+    for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q.a)btns[k].classList.add("right");}
+    if(ok){right++;$("react").textContent=q.yes;}
+    else{btns[i].classList.add("meh");$("react").textContent=q.no[Math.floor(Math.random()*q.no.length)]+" Correct answer: "+q.o[q.a]+".";}
+    $("next").style.display="inline-block";
+    $("next").textContent=qi===QUIZ.length-1?"See my result":"Next";
+  }
+  $("next").onclick=function(){
+    if(qi<QUIZ.length-1){qi++;render();}
+    else{
+      $("qn").textContent="Result: pass";
+      $("qt").textContent="Everyone passes this quiz, no matter the score. One short page left to read.";
+      $("opts").innerHTML="";$("react").textContent="";
+      $("next").textContent="Read the terms";$("next").onclick=function(){show("terms");sizeCanvas();};
+    }
+  };
+
+  /* signature */
+  var cv=$("pad"),cx=cv.getContext("2d"),drawing=false,strokes=0,last=null;
+  function sizeCanvas(){
+    var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+    if(!r.width)return;cv.width=r.width*dpr;cv.height=r.height*dpr;
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.lineWidth=2.5;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#241c20";
+  }
+  function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+  cv.addEventListener("pointerdown",function(e){drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);$("ph").style.display="none";});
+  cv.addEventListener("pointermove",function(e){
+    if(!drawing)return;var p=pos(e);cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(p.x,p.y);cx.stroke();last=p;strokes++;
+    if(strokes>12)$("sign").disabled=false;
+  });
+  function up(){drawing=false;}
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  $("clear").onclick=function(){sizeCanvas();strokes=0;$("sign").disabled=true;$("ph").style.display="block";};
+  $("sign").onclick=function(){
+    $("sign").style.display="none";$("clear").style.display="none";
+    $("seal").classList.add("go");
+    setTimeout(function(){$("go").style.display="block";},reduce?0:800);
+  };
+  window.addEventListener("resize",function(){if(!strokes)sizeCanvas();});
+})();
+</script>
+</body>
+</html>

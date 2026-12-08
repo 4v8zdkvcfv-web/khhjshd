@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thank you for reading</title>
+<style>
+:root{--bg:#14262b;--text:#f3e9e1;--mint:#9fd8c3}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 22px;opacity:.85}
+button{padding:13px 24px;border:0;border-radius:999px;background:var(--mint);color:#10302a;font:700 1rem "Avenir Next","Trebuchet MS",system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c{position:fixed;top:0;bottom:0;width:51%;z-index:5;background:repeating-linear-gradient(90deg,#8f1f1a 0 14px,#a8291f 14px 28px,#7a1915 28px 40px);box-shadow:0 0 40px #000a;transition:transform 2.2s cubic-bezier(.6,0,.3,1)}
+.l{left:0;transform:translateX(-100%)}
+.r{right:0;transform:translateX(100%)}
+body.closed .l,body.closed .r{transform:none}
+.end{position:fixed;inset:0;z-index:6;display:grid;place-items:center;color:#f3e9e1;font-size:1.6rem;opacity:0;transition:opacity 1.2s 1.8s;pointer-events:none}
+body.closed .end{opacity:1}
+@media (prefers-reduced-motion:reduce){.c,.end{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Thank you for reading</h1>
+  <p>You still have your space and time.</p>
+  <button id="close">Close the curtain</button>
+</main>
+<div class="c l"></div><div class="c r"></div>
+<div class="end" aria-live="polite">The end</div>
+<script>
+document.getElementById("close").onclick=function(){document.body.classList.add("closed");this.style.visibility="hidden";};
+</script>
+</body>
+</html>

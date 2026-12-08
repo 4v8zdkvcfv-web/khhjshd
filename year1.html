@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Year one</title>
+<style>
+:root{--bg:#14262b;--shell:#e9d4cb;--ink:#241c20;--tape:#4a2f22;--tape-hi:#7a5340;--red:#d6453d;--mint:#9fd8c3;--paper:#fbf7f1;--text:#f3e9e1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+.deck{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;background:rgba(20,38,43,.94);backdrop-filter:blur(6px);border-bottom:1px solid #ffffff1a}
+.deck svg{height:54px;width:auto}
+.deck span{font-size:.85rem;opacity:.85}
+header.intro{padding:36px 22px 18px;max-width:420px;margin:0 auto;text-align:center}
+header.intro h1{font-size:2rem;line-height:1.15;margin:0 0 8px}
+header.intro p{margin:0;opacity:.85}
+#wrap{position:relative;max-width:420px;margin:0 auto;padding:30px 0 80px}
+#tapesvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.track{position:relative;z-index:2;width:min(300px,82%);margin:0 0 70px;background:var(--shell);color:var(--ink);border-radius:12px;padding:14px;box-shadow:0 10px 30px #0006}
+.track:nth-child(odd){margin-left:5%}
+.track:nth-child(even){margin-left:auto;margin-right:5%}
+.track h2{margin:10px 0 2px;font-size:1.25rem;line-height:1.2}
+.track .cap{margin:0 0 10px;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;background:var(--red);color:#fff;border-radius:4px;padding:1px 8px}
+.photo{width:100%;min-height:120px;border-radius:6px;overflow:hidden;background:#cdb7ad;display:grid;place-items:center;font-size:.85rem;color:#6d5a52;text-align:center}
+.photo img{width:100%;height:auto;display:block}
+.receipt{margin:12px 0;background:var(--paper);padding:10px 12px;font:.8rem/1.5 "Courier New",monospace;border-radius:2px;border-bottom:3px dashed #b9a99f}
+.receipt .row{display:flex;justify-content:space-between;gap:10px}
+.receipt .tot{border-top:1px dashed #8a7a70;margin-top:4px;padding-top:4px;font-weight:700}
+.story{margin:0;font-size:.95rem;border-left:3px solid var(--red);padding-left:10px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+footer.end{max-width:420px;margin:0 auto;padding:10px 22px 70px;text-align:center}
+footer.end a{display:inline-block;margin-top:10px;padding:12px 22px;border-radius:999px;background:var(--mint);color:#10302a;text-decoration:none;font-weight:700}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="deck" aria-hidden="true">
+  <svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg">
+    <rect x="2" y="2" width="116" height="72" rx="8" fill="#e9d4cb" stroke="#241c20" stroke-width="2"/>
+    <rect x="12" y="8" width="96" height="22" rx="3" fill="#fbf7f1"/>
+    <rect x="12" y="14" width="96" height="6" fill="#d6453d"/>
+    <rect x="22" y="36" width="76" height="26" rx="13" fill="#241c20"/>
+    <g id="reelL"><circle id="packL" cx="38" cy="49" r="20" fill="#4a2f22"/><circle cx="38" cy="49" r="8" fill="#fbf7f1"/><path d="M38 41v16M31 45l14 8M45 45l-14 8" stroke="#241c20" stroke-width="2"/></g>
+    <g id="reelR"><circle id="packR" cx="82" cy="49" r="10" fill="#4a2f22"/><circle cx="82" cy="49" r="8" fill="#fbf7f1"/><path d="M82 41v16M75 45l14 8M89 45l-14 8" stroke="#241c20" stroke-width="2"/></g>
+  </svg>
+  <span id="side">Side A</span>
+</div>
+
+<header class="intro">
+  <h1>Year one</h1>
+  <p>Side A. Press play and keep scrolling.</p>
+</header>
+
+<main id="wrap">
+  <svg id="tapesvg" aria-hidden="true">
+    <path id="tapeBase" fill="none" stroke="#ffffff22" stroke-width="12" stroke-linecap="round"/>
+    <path id="tapeProg" fill="none" stroke="#7a5340" stroke-width="12" stroke-linecap="round"/>
+    <circle id="head" r="9" fill="#9fd8c3"/>
+  </svg>
+  <div id="tracks"></div>
+</main>
+
+<footer class="end">
+  <p>End of side A.</p>
+  <a href="finale.html">Flip the tape</a>
+</footer>
+
+<script>
+/* ===== EDIT HERE: all content lives in this list =====
+   Suggested mood order: 1 funny, 2 tender, 3 funny, 4 tender, 5 most tender.
+   photo: file in the same folder (800px wide WebP, 3:4). A missing file shows a placeholder box. */
+var MEMORIES = [
+  { photo:"photo1.webp", alt:"A cartoon cat holding a sign inside an open treasure chest", title:"I found us", caption:"A little cat, a treasure chest and a very clear answer.",
+    receipt:[["1 treasure chest, opened","free"],["1 cat holding a sign","priceless"]], total:["Total","us"],
+    story:"I found something very special. It's not just you. I found us." },
+  { photo:"photo2.webp", alt:"A song playing on a phone, with the lyrics on screen", title:"The song you sent", caption:"The one you sent me.",
+    receipt:[["1 song, sent by you","kept"],["1 quiet moment","no charge"]], total:["Total","incredibly beautiful"],
+    story:"Remember when you sent this to me? It was incredibly beautiful." },
+  { photo:"photo3.webp", alt:"A short poem called Floating", title:"My definition of love", caption:"A poem called Floating.",
+    receipt:[["1 poem, saved","kept"],["1 definition of love","deep down"]], total:["Total","where love should lead"],
+    story:"This was my vision of where love should lead. Deep down, it was my definition of love." },
+  { photo:"photo4.webp", alt:"A saved post about love and picking up your pieces", title:"Still learning", caption:"Picking up pieces and still choosing love.",
+    receipt:[["1 post, saved","kept"],["1 learning process","ongoing"]], total:["Standing in our way","nothing"],
+    story:"And the whole learning process doesn't stop us, because when do you actually stop improving? Never. So it shouldn't be in our way." },
+  { photo:"photo5.webp", alt:"A loving message from Mallama", title:"My favourite moment of us", caption:"Your words, in your own message.",
+    receipt:[["1 message from you","kept"],["1 favourite moment","ever"]], total:["Total","my favourite"],
+    story:"And this, this is my favourite moment of us ever." }
+];
+/* ===== end of editable content ===== */
+
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var box = document.getElementById("tracks");
+  box.innerHTML = MEMORIES.map(function(m,i){
+    var rows = m.receipt.map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>';}).join("");
+    return '<article class="track reveal" id="m'+(i+1)+'">'+
+      '<span class="tag">Track '+(i+1)+'</span>'+
+      '<div class="photo" style="margin-top:8px"><img src="'+esc(m.photo)+'" alt="'+esc(m.alt)+'" loading="lazy" onerror="this.parentNode.textContent=\''+esc(m.photo)+' goes here\'"></div>'+
+      '<h2>'+esc(m.title)+'</h2><p class="cap">'+esc(m.caption)+'</p>'+
+      '<div class="receipt">'+rows+'<div class="row tot"><span>'+esc(m.total[0])+'</span><span>'+esc(m.total[1])+'</span></div></div>'+
+      '<p class="story">'+esc(m.story)+'</p></article>';
+  }).join("");
+
+  var wrap=document.getElementById("wrap"), svg=document.getElementById("tapesvg"),
+      base=document.getElementById("tapeBase"), prog=document.getElementById("tapeProg"),
+      head=document.getElementById("head"), len=0;
+
+  function layout(){
+    var W=wrap.offsetWidth, H=wrap.offsetHeight, wr=wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var pts=[[W/2,0]];
+    Array.prototype.forEach.call(box.children,function(c){
+      var r=c.getBoundingClientRect();
+      pts.push([r.left-wr.left+r.width/2, r.top-wr.top+r.height/2]);
+    });
+    pts.push([W/2,H]);
+    var d="M"+pts[0][0]+" "+pts[0][1];
+    for(var i=1;i<pts.length;i++){
+      var a=pts[i-1], b=pts[i], my=(a[1]+b[1])/2;
+      d+=" C"+a[0]+" "+my+" "+b[0]+" "+my+" "+b[0]+" "+b[1];
+    }
+    base.setAttribute("d",d); prog.setAttribute("d",d);
+    len=prog.getTotalLength();
+    prog.style.strokeDasharray=len;
+    update();
+  }
+
+  function update(){
+    var wr=wrap.getBoundingClientRect(), vh=window.innerHeight;
+    var p=Math.min(1,Math.max(0,(vh*0.5-wr.top)/wr.height));
+    prog.style.strokeDashoffset=len*(1-p);
+    if(len){var pt=prog.getPointAtLength(len*p); head.setAttribute("cx",pt.x); head.setAttribute("cy",pt.y);}
+    document.getElementById("packL").setAttribute("r",20-10*p);
+    document.getElementById("packR").setAttribute("r",10+10*p);
+    if(!reduce){
+      var a=window.scrollY*0.4;
+      document.getElementById("reelL").setAttribute("transform","rotate("+(-a)+" 38 49)");
+      document.getElementById("reelR").setAttribute("transform","rotate("+(-a)+" 82 49)");
+    }
+    document.getElementById("side").textContent = p>=0.98 ? "Side A ends" : "Side A";
+  }
+
+  var ticking=false;
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){update();ticking=false;});}},{passive:true});
+  window.addEventListener("resize",layout);
+  window.addEventListener("load",layout);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(layout);}
+  Array.prototype.forEach.call(box.querySelectorAll("img"),function(im){im.addEventListener("load",layout);im.addEventListener("error",layout);});
+
+  if("IntersectionObserver" in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.15});
+    Array.prototype.forEach.call(box.children,function(c){io.observe(c);});
+  } else {
+    Array.prototype.forEach.call(box.children,function(c){c.classList.add("in");});
+  }
+  layout();
+})();
+</script>
+</body>
+</html>
